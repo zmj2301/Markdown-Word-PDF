@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdown → Word/PDF 转换</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Markdown 转 Word / PDF</h1>
+    <p class="subtitle">支持 LaTeX 公式、Mermaid 图表、标准排版</p>
+  </header>
+  <div class="main">
+    <div class="editor-panel">
+      <textarea id="editor" placeholder="粘贴或输入 Markdown 内容...">{{ content or '' }}</textarea>
+      <div class="toolbar">
+        <label class="upload-btn">
+          上传 .md 文件
+          <input type="file" id="fileInput" accept=".md,.txt" hidden>
+        </label>
+        <button id="btnDocx" class="btn primary">导出 Word (.docx)</button>
+        <button id="btnPdf" class="btn secondary">导出 PDF</button>
+      </div>
+    </div>
+    <div class="preview-panel">
+      <div class="preview-header">实时预览</div>
+      <div id="preview"></div>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
